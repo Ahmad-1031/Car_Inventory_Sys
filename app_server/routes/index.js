@@ -25,7 +25,8 @@ router.post('/logout',csrfMiddleware.validateCsrfToken ,ctrlAuth.logout);
 //Inventory Pages
 router.get('/inventory',authMiddleware.requiredAuth, ctrlInventory.inventory);
 router.get('/inventory/add', authMiddleware.requiredAuth, ctrlInventory.addVehicle);
-router.get('/inventory/edit/:id',authMiddleware.requiredAuth, ctrlInventory.editVehicle);
+router.get('/inventory/edit/:vehicleId',authMiddleware.requiredAuth, ctrlInventory.editVehicle);
+router.get('/inventory/delete/:vehicleId',authMiddleware.requiredAuth, ctrlInventory.deleteVehicle);
 
 
 module.exports = router;
