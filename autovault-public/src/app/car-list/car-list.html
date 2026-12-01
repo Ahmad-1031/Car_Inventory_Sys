@@ -46,13 +46,7 @@
               </span>
             </div>
 
-            <div class="car-features">
-              @for (feature of features; track feature) {
-                <span class="badge bg-secondary me-2">
-                  {{ feature }}
-                </span>
-              }
-            </div>
+            
 
             <hr>
 
@@ -61,9 +55,18 @@
                 €{{ car.price | number:'1.0-0' }}
               </h4>
 
-              <a class="btn btn-primary" href="#">
-                View Details
+              <div class="d-flex gap-2 mt-3">
+                <a class="btn btn-primary flex-fill"
+                [href]="'/inventory/edit/' + car._id">
+                Edit Vehicle
               </a>
+
+              <a class="btn btn-danger flex-fill"
+               [href]="'inventory/delete/' + car._id">
+                Delete Vehicle
+              </a>
+
+              </div>
             </div>
 
           </div>
