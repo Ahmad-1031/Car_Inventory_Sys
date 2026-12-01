@@ -150,3 +150,20 @@ h1{
   background-color: #5D2432;
   border-color: #5D2432;
 }
+
+/* Delete Vehicle Image */
+.delete-image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.delete-image-container .car-image {
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    max-height: 450px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}

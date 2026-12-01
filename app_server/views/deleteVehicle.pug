@@ -1,0 +1,55 @@
+extends layout
+
+block content
+    include navbar.pug
+
+    .container
+        .row.justify-content-center.mt-5.mb-5
+            .col-12.col-md-10.col-lg-7
+                .card.car-form.shadow-sm.rounded
+                    .card-body.p-4.p-md-5
+
+                        h2.mb-4 Delete Vehicle
+
+                        .alert.alert-danger(role='alert')
+                            strong Are you sure you want to delete this vehicle?
+
+                        .delete-image-container.w-75.mx-auto.mb-3
+                            img.car-image(src=car.image, alt=car.make + ' ' + car.model)
+
+                        h3.card-title.mt-3
+                            | #{car.make} #{car.model}
+
+                        p.text-muted.mb-3= car.year
+
+                        .car-details
+                            span
+                                | Engine:
+                                strong  #{car.engine}
+
+                            span
+                                | Power:
+                                strong  #{car.power} hp
+
+                            span
+                                | Mileage:
+                                strong  #{car.mileage} km
+
+                            span
+                                | Fuel Type:
+                                strong  #{car.fuel}
+
+                            span
+                                | Transmission:
+                                strong  #{car.transmission}
+
+                        hr
+
+                        h4.price €#{car.price}
+
+                        form(action='/api/content/' + car._id + '/delete', method='POST')
+                            input(type='hidden', name='_csrf', value=csrfToken)
+
+                            .d-flex.gap-2.mt-4
+                                button.btn.btn-danger.flex-fill(type='submit') Delete Vehicle
+                                a.btn.btn-secondary.flex-fill(href='/inventory') Cancel
