@@ -8,7 +8,7 @@ block content
             .col-12.col-md-10.col-lg-9 
                 .card.car-form.shadow-sm.rounded 
                     .card-body.p-4.p-md-5 
-                        form(action='/inventory/add', method="POST")
+                        form(action='/api/content', method="POST")
                             input(type='hidden', name='_csrf', value=csrfToken)
                             fieldset 
                                 h2.mb-4 Add Vehicle 
@@ -83,7 +83,7 @@ block content
                                             label.form-label(for='mileage') Mileage (km)
                                             input#milage.form-control(
                                                 type='number'
-                                                name='milage'
+                                                name='mileage'
                                                 placeholder='Enter vehicle mileage'
                                                 min='0'
                                                 required 
@@ -116,5 +116,4 @@ block content
                                         .mt-4 
                                             button.btn.btn-primary(type='submit') Add Vehicle 
                                             a.btn.btn-secondary.ms-2(href='/inventory') Cancel
-                                    
                                 

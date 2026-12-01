@@ -3,7 +3,9 @@ const router = express.Router();
 
 const ctrlUser = require('../controllers/auth');
 const ctrlContent = require('../controllers/carController');
+
 const authMiddleware = require('../../middleware/auth');
+const csrfMiddleware = require('../../middleware/csrf')
 
 
 //Users
@@ -22,7 +24,11 @@ router
 router
     .route('/content')
     .get(authMiddleware.requiredApiAuth,ctrlContent.contentList)
-    .post(ctrlContent.contentCreateOne);
+    .post(
+        authMiddleware.requiredApiAuth,
+        csrfMiddleware.validateCsrfToken,
+        ctrlContent.addVehicle
+    );
 
 router
     .route('/content/:contentid')

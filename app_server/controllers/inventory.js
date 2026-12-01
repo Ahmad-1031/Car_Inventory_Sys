@@ -1,6 +1,12 @@
 const inventory = (req,res) =>{
+
+    const success = req.session.success;
+
+    delete req.session.success;
+
     res.render('inventory', {
-        title: 'Inventory'
+        title: 'Inventory',
+        success: success
     });
 };
 
