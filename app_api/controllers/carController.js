@@ -80,17 +80,72 @@ const addVehicle = async function (req, res){
     }
 };
 
+const editVehicle = async function(req,res){
+
+    try{
+        const vehicleId = req.params.contentId;
+        const organisationId = req.user.organisationId;
+
+        if(!organisationId){
+            req.session.error = 'User does not belong to organisation';
+            return res.redirect(303,'/inventory');
+        }
+
+        if(!mongoose.isObjectIdOrHexString(vehicleId)){
+            req.session.error = 'Invalid vehicle ID';
+            return res.redirect(303, '/inventory');
+        }
+
+        const vehicleData = {
+            make: req.body.make,
+            model: req.body.model,
+            engine: req.body.engine,
+            power: req.body.power,
+            year: req.body.year,
+            price: req.body.price,
+            mileage: req.body.mileage,
+            fuel: req.body.fuel,
+            transmission: req.body.transmission,
+            image: req.body.image
+        };
+
+        const car = await Car.findOneAndUpdate(
+            {
+                _id:vehicleId,
+                organisationId: organisationId
+            },
+            {
+                $set: vehicleData
+            },
+            {
+                returnDocument: 'after',
+                runValidators: true
+            }
+        );
+
+        if(!car){
+            req.session.error = 'Vehicle not found';
+            return res.redirect(303, '/inventory');
+        }
+
+        req.session.success = 'Vehicle Updated Successfully';
+        return res.redirect(303, '/inventory');
+
+    }catch(err){
+        console.error('Error updating vehicle',err);
+        req.session.error = 'Unable to update vehicle';
+        return res.redirect(303, '/inventory');
+
+    }
+};
+
 
 const contentReadOne = function (req, res) {
     res
     .status(200)
     .json({"status" : "success"});
  };
-const contentUpdateOne = function (req, res) { 
-    res
-    .status(200)
-    .json({"status" : "success"});
-};
+
 const contentDeleteOne = function (req, res) {
     res
     .status(200)
@@ -100,7 +155,7 @@ const contentDeleteOne = function (req, res) {
 module.exports = {
     contentList,
     addVehicle,
+    editVehicle,
     contentReadOne,
-    contentUpdateOne,
     contentDeleteOne
 };

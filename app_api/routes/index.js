@@ -31,9 +31,13 @@ router
     );
 
 router
-    .route('/content/:contentid')
+    .route('/content/:contentId')
     .get(ctrlContent.contentReadOne)
-    .put(ctrlContent.contentUpdateOne)
+    .post(
+        authMiddleware.requiredApiAuth,
+        csrfMiddleware.validateCsrfToken,
+        ctrlContent.editVehicle
+    )
     .delete(ctrlContent.contentDeleteOne);
 
 module.exports = router;
