@@ -39,7 +39,7 @@ h1{
 }
 
 .navbar .dropdown-item:hover{
-  tranform: translateX(4px);
+  transform: translateX(4px);
 }
 
 .navbar .dropdown-divider{
@@ -103,3 +103,50 @@ h1{
 }
 /*#5D2432
 //#800020*/
+
+/*Car forms */
+/* Vehicle Forms */
+
+.car-form {
+  background-color: #ffffff;
+  color: #333333;
+  border: none;
+  border-top: 5px solid #800020;
+  border-radius: 12px;
+}
+
+.car-form h2 {
+  color: #800020;
+  font-family: Georgia, serif;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.car-form .form-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.car-form .form-control,
+.car-form .form-select {
+  border-radius: 6px;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+}
+
+.car-form .form-control:focus,
+.car-form .form-select:focus {
+  border-color: #800020;
+  box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.1);
+}
+
+.car-form .btn-primary {
+  background-color: #800020;
+  border-color: #800020;
+}
+
+.car-form .btn-primary:hover {
+  background-color: #5D2432;
+  border-color: #5D2432;
+}

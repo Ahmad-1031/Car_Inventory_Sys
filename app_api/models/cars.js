@@ -37,7 +37,7 @@ const carSchema = new mongoose.Schema({
   },
   fuel: {
     type: String,
-    enum: ['Petrol', 'Diesel', 'Electric', 'Hybrid', 'Other']
+    enum: ['Petrol', 'Diesel', 'Electric', 'Hybrid']
   },
   transmission: {
     type: String,

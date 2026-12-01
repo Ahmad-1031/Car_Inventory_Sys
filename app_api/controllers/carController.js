@@ -4,7 +4,6 @@ const Car = mongoose.model('Car');
 
 const contentList = async function (req, res) {
 
-    console.log('Content List function working');
 
     try {
         if(!req.isAuthenticated()) {
@@ -13,9 +12,6 @@ const contentList = async function (req, res) {
             });
         }
 
-        console.log("User ID:", req.user._id);
-        console.log("Email:", req.user.email);
-        console.log("Organisation ID:", req.user.organisationId);
 
         const organisationId = req.user.organisationId;
 

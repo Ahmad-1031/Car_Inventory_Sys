@@ -1,0 +1,120 @@
+extends layout 
+
+block content 
+    include navbar.pug 
+
+    .container 
+        .row.justify-content-center.mt-5.mb-5
+            .col-12.col-md-10.col-lg-9 
+                .card.car-form.shadow-sm.rounded 
+                    .card-body.p-4.p-md-5 
+                        form(action='/inventory/add', method="POST")
+                            input(type='hidden', name='_csrf', value=csrfToken)
+                            fieldset 
+                                h2.mb-4 Add Vehicle 
+
+                                if error 
+                                    .alert.alert-danger(role='alert')= error 
+                                
+                                if success 
+                                    .alert.alert-success(role='alert')= success 
+                                
+                                .row 
+                                    .col-md-6 
+                                        label.form-label(for='make') Make 
+                                        input#make.form-control(
+                                            type='text'
+                                            name='make'
+                                            placeholder='Enter vehicle make'
+                                            required
+                                        )
+
+                                    .col-md-6 
+                                        label.form-label(for='model') Model 
+                                        input#model.form-control(
+                                            type='text'
+                                            name='model'
+                                            placeholder='Enter vehicle model'
+                                            required 
+                                        )
+                                    
+                                    .col-md-6 
+                                        label.form-label(for='engine') Engine 
+                                        input#engine.form-control(
+                                            type='text'
+                                            name='engine'
+                                            placeholder='Enter vehicle Engine'
+                                            required 
+                                        )
+
+                                    .col-md-6 
+                                        label.form-label(for='model') Power (hp)
+                                        input#power.form-control(
+                                            type='number'
+                                            name='power'
+                                            min='0'
+                                            placeholder='Enter horsepower'
+                                            required 
+                                        )
+
+                                    .col-md-6 
+                                        label.form-label(for='year') Year 
+                                        input#year.form-control(
+                                            type='number'
+                                            name='year'
+                                            min='1900'
+                                            max='2100'
+                                            placeholder='Enter vehicle year'
+                                            required 
+                                        )
+
+                                    .col-md-6 
+                                        label.form-label(for='model') Price 
+                                        input#price.form-control(
+                                            type='number'
+                                            name='price'
+                                            placeholder='Enter vehicle price'
+                                            min='0'
+                                            step='0.01'
+                                            required 
+                                        )
+                                    .row.mt-4 
+                                        .col-md-6 
+                                            label.form-label(for='mileage') Mileage (km)
+                                            input#milage.form-control(
+                                                type='number'
+                                                name='milage'
+                                                placeholder='Enter vehicle mileage'
+                                                min='0'
+                                                required 
+                                            )
+
+                                        .col-md-6 
+                                            label.form-label(for='fuel') Fuel Type 
+                                            select#fuel.form-select(name='fuel', required) Fuel
+                                                option(value='' disabled selected) Select fuel type 
+                                                option(value='Petrol') Petrol
+                                                option(value='Diesel') Diesel 
+                                                option(value='Electric') Electric 
+                                                option(value='Hybrid') Hybrid
+                                                
+                                        div.mt-4 
+                                            label.form-label(for='transmission') Transmission 
+                                            select#transmission.form-select(name='transmission', required)
+                                                option(value='' disabled selected) Select transmission 
+                                                option(value='Manual') Manual 
+                                                option(value='Automatic') Automatic 
+
+                                        div.mt-4
+                                            label.form-label(for='image') Image URL 
+                                            input#image.form-control(
+                                                type='url'
+                                                name='image'
+                                                placeholder='Enter vehicle image URL'
+                                                required
+                                            ) 
+                                        .mt-4 
+                                            button.btn.btn-primary(type='submit') Add Vehicle 
+                                            a.btn.btn-secondary.ms-2(href='/inventory') Cancel
+                                    
+                                
