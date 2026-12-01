@@ -30,15 +30,26 @@ router
         ctrlContent.addVehicle
     );
 
+
+//Edit Vehicle
 router
-    .route('/content/:contentId')
+    .route('/content/:vehicleId')
     .get(ctrlContent.contentReadOne)
     .post(
         authMiddleware.requiredApiAuth,
         csrfMiddleware.validateCsrfToken,
         ctrlContent.editVehicle
-    )
-    .delete(ctrlContent.contentDeleteOne);
+    );
+
+
+//Delete Vehicle
+router
+    .route('/content/:vehicleId/delete')
+    .post(
+        authMiddleware.requiredApiAuth,
+        csrfMiddleware.validateCsrfToken,
+        ctrlContent.deleteVehicle
+    );
 
 module.exports = router;
 

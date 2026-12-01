@@ -83,7 +83,7 @@ const addVehicle = async function (req, res){
 const editVehicle = async function(req,res){
 
     try{
-        const vehicleId = req.params.contentId;
+        const vehicleId = req.params.vehicleId;
         const organisationId = req.user.organisationId;
 
         if(!organisationId){
@@ -139,6 +139,41 @@ const editVehicle = async function(req,res){
     }
 };
 
+const deleteVehicle = async function(req,res){
+    try{
+        const vehicleId = req.params.vehicleId;
+        const organisationId = req.user.organisationId;
+
+         if(!organisationId){
+            req.session.error = 'User does not belong to organisation';
+            return res.redirect(303,'/inventory');
+        }
+
+        if(!mongoose.isObjectIdOrHexString(vehicleId)){
+            req.session.error = 'Invalid vehicle ID';
+            return res.redirect(303, '/inventory');
+        }
+
+        const car = await Car.findOneAndDelete({
+            _id: vehicleId,
+            organisationId: organisationId
+        });
+
+        if(!car){
+            req.session.error = 'Vehicle Not Found';
+            return res.redirect(303,'/inventory');
+        }
+
+        req.session.success = 'Vehicle deleted successfully';
+        return res.redirect(303, '/inventory');
+
+    }catch(err){
+        console.error('Error deleting vehicle',err);
+        req.session.error = 'Unable to delete vehicle';
+        return res.redirect(303, '/inventory');
+    }
+}
+
 
 const contentReadOne = function (req, res) {
     res
@@ -156,6 +191,7 @@ module.exports = {
     contentList,
     addVehicle,
     editVehicle,
+    deleteVehicle,
     contentReadOne,
     contentDeleteOne
 };
