@@ -10,6 +10,11 @@ const userSchema = new mongoose.Schema({
     ref: 'Organisation',
     required: true
   },
+   roleId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Role',
+    required: true
+  },
 
   username: {
     type: String,

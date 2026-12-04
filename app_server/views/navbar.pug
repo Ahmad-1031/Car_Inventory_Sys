@@ -7,22 +7,49 @@ nav.navbar.navbar-expand-lg.bg-primary(data-bs-theme='dark')
         #navbarColor01.collapse.navbar-collapse
           ul.navbar-nav.me-auto
             li.nav-item
-              a.nav-link.active(href='/inventory')
-                | Home
+              a.nav-link(href='/inventory')
+                | Inventory
                 span.visually-hidden (current)
             li.nav-item
               a.nav-link(href='/inventory/add') Add Vehicle
-            li.nav-item.dropdown
-              a.nav-link.dropdown-toggle(data-bs-toggle='dropdown' href='#' role='button' aria-haspopup='true' aria-expanded='false') Admin
-              .dropdown-menu
-                a.dropdown-item(href='#') Manage Users
-                a.dropdown-item(href='#') Manage Inventory
-                .dropdown-divider
-                a.dropdown-item(href='#') Separated link
           form.d-flex
             input.form-control.me-sm-2(type='search' placeholder='Search')
             button.btn.btn-secondary.my-2.my-sm-0(type='submit') Search
 
-          form.ms-lg-3(action='/logout' method='POST')
-            input(type='hidden' name='_csrf' value=csrfToken)
-            button.btn.btn-danger(type='submit') Logout
+          if currentUser
+            ul.navbar-nav.ms-lg-3
+              li.nav-item.dropdown
+                a.nav-link.dropdown-toggle(href='#' role='button' data-bs-toggle='dropdown' aria-expanded='false')
+                  i.fa.fa-user.me-2
+                  | #{currentUser.username}
+
+                .dropdown-menu.dropdown-menu-end
+                  h6.dropdown-header
+                    if userRole === 'admin'
+                      | Administrator
+                    else if userRole === 'manager'
+                      | Manager
+                    else if userRole === 'staff'
+                      | Staff
+
+                    if userRole === 'admin'
+                      .dropdown-divider 
+                      a.dropdown-item(href='/users')
+                        i.fa.fa-user.me-2 
+                        | Manage Users 
+                    
+                    if userRole === 'admin' || userRole === 'manager'
+                      .dropdown-divider 
+                      a.dropdown-item.disabled(href='#' aria-disabled='true')
+                        i.fa.fa-user-plus.me-2 
+                        | Registration Requests
+                      
+                    
+
+                  .dropdown-divider
+
+                  form(action='/logout' method='POST')
+                    input(type='hidden' name='_csrf' value=csrfToken)
+                    button.dropdown-item.text-danger(type='submit')
+                      i.fa.fa-sign-out.me-2
+                      | Logout

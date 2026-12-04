@@ -5,7 +5,8 @@ const ctrlUser = require('../controllers/auth');
 const ctrlContent = require('../controllers/carController');
 
 const authMiddleware = require('../../middleware/auth');
-const csrfMiddleware = require('../../middleware/csrf')
+const csrfMiddleware = require('../../middleware/csrf');
+const roleMiddleware = require('../../middleware/roles');
 
 
 //Users
@@ -48,6 +49,7 @@ router
     .post(
         authMiddleware.requiredApiAuth,
         csrfMiddleware.validateCsrfToken,
+        roleMiddleware.requiredRole('admin'),
         ctrlContent.deleteVehicle
     );
 
