@@ -74,7 +74,7 @@ h1{
   filter:blur(0.3px);
 }
 
-.card-body{
+.card-card .card-body{
   display:flex;
   flex-direction: column;
 }
@@ -85,22 +85,68 @@ h1{
 
 .car-image{
   width: 100%;
-  height:260px;
+  aspect-ratio: 16 /10 ;
   overflow: hidden;
 }
 
-.car-image img{
+.car-card .car-image img{
   width:100%;
   height:100%;
   object-fit: cover;
   display: block;
 }
 
-.car-details{
-  display:flex;
-  gap:15px;
-  flex-wrap: wrap;
-  min-height:40px;
+.car-card .card-title {
+  font-size: clamp(18px, 1.5vw, 24px);
+  overflow-wrap: anywhere;
 }
-/*#5D2432
-//#800020*/
+
+.car-card .price {
+  font-size: clamp(20px, 1.8vw, 26px);
+  font-weight: bold;
+}
+
+.car-card .car-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.car-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.car-actions .btn {
+  font-size: 14px;
+  padding: 8px 6px;
+  white-space: normal;
+}
+
+@media (max-width: 575.98px) {
+  .car-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/*Disable hover animations on touchscreens*/
+@media (hover: hover) and (pointer: fine) {
+
+  .car-card:hover {
+    transform: translateY(-5px) scale(1.01);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 2;
+  }
+
+  .row:has(.car-card:hover) .car-card:not(:hover) {
+    opacity: 0.55;
+    transform: scale(0.98);
+    filter: blur(0.3px);
+  }
+
+}
