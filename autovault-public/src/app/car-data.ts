@@ -1,5 +1,5 @@
 import { Service } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -24,10 +24,17 @@ export class CarData{
 
     private apiBaseURL = '/api';
 
-    public async getCars(): Promise<Car[]> {
+    public async getCars(search: string = ' '): Promise<Car[]> {
         const url = `${this.apiBaseURL}/content`;
 
-        return firstValueFrom(this.http.get<Car[]>(url));
+        let params = new HttpParams();
+
+        if(search.trim()){
+            params = params.set('search', search.trim());
+        }
+
+
+        return firstValueFrom(this.http.get<Car[]>(url,{params}));
     }
     
     

@@ -5,6 +5,7 @@ const inventory = (req,res) =>{
 
     const success = req.session.success;
     const error = req.session.error;
+    const search = typeof req.query.search === 'string' ? req.query.search : '';
 
     delete req.session.success;
     delete req.session.error;
@@ -12,7 +13,8 @@ const inventory = (req,res) =>{
     res.render('inventory', {
         title: 'Inventory',
         success: success,
-        error: error
+        error: error,
+        search: search
     });
 };
 

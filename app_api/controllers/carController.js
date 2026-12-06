@@ -22,9 +22,56 @@ const contentList = async function (req, res) {
         }
 
         
+        const search = req.query.search;
+
+        if(search !== undefined){
+            if(typeof search !== 'string' || search.length > 100){
+                return res.status(400).json({
+                    message: 'Invalid search input'
+                });
+            }
+        }
+
+        const filter = {
+            organisationId: organisationId
+        };
+
+        if(search && search.trim()){
+
+            const searchTerms = search.trim().split(/\s+/);
+
+            filter.$and = searchTerms.map(term =>{
+                const escapedSearch = term.replace(
+                 /[.*+?^${}()|[\]\\]/g, '\\$&'
+                );
+
+                const searchRegex = new RegExp(escapedSearch, 'i');
+
+                const conditions = [
+
+                {make: searchRegex},
+                {model: searchRegex},
+                {engine: searchRegex},
+                {fuel: searchRegex},
+                {transmission: searchRegex}
+                ];
+
+                if(/^\d{4}$/.test(term)){
+                conditions.push({year: Number(term)});
+                }
+
+                return {
+                    $or: conditions
+                };
+            });
+
+
+        }
+
+
 
         //Retrieve cars 
-        const cars = await Car.find({organisationId});
+        const cars = await Car.find(filter);
 
         return res.status(200).json(cars);
 

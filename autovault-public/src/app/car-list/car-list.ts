@@ -16,6 +16,7 @@ export class CarList implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
   cars: Car[] = [];
+  search: string = '';
 
   features: string[] = [
     '7 speed Automatic',
@@ -26,7 +27,7 @@ export class CarList implements OnInit {
   private async getCars(): Promise<void>{
     try {
 
-      this.cars = await this.carData.getCars();
+      this.cars = await this.carData.getCars(this.search);
       console.log('Fetched cars:',this.cars);
       this.cdr.detectChanges();
 
@@ -38,6 +39,9 @@ export class CarList implements OnInit {
   }
 
   ngOnInit(): void {
+    const params = new URLSearchParams(window.location.search);
+
+    this.search = params.get('search') || '';
     this.getCars();
   }
 }

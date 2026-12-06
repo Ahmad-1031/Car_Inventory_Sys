@@ -12,9 +12,11 @@ nav.navbar.navbar-expand-lg.bg-primary(data-bs-theme='dark')
                 span.visually-hidden (current)
             li.nav-item
               a.nav-link(href='/inventory/add') Add Vehicle
-          form.d-flex
-            input.form-control.me-sm-2(type='search' placeholder='Search')
+          form.d-flex(action='/inventory' method='GET')
+            input.form-control.me-sm-2(type='search' name='search' placeholder='Search vehicles' maxlength=100 aria-label='Search vehicles' value=search)
             button.btn.btn-secondary.my-2.my-sm-0(type='submit') Search
+            if search 
+              a.btn.btn-outline-light.ms-2(href='/inventory') Clear
 
           if currentUser
             ul.navbar-nav.ms-lg-3
