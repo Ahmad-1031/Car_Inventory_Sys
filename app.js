@@ -15,6 +15,7 @@ const webRoutes = require('./app_server/routes/index');
 const apiRoutes = require('./app_api/routes/index');
 
 const session = require('express-session');
+const { MongoStore } = require('connect-mongo');
 const passport = require('passport');
 const LocalStrategy = require('passport-local').Strategy;
 const mongoose = require('mongoose');
@@ -72,6 +73,10 @@ app.use(session({
   secret: process.env.SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+  store: MongoStore.create({
+  mongoUrl: process.env.MONGODB_URI,
+  collectionName: 'sessions'
+  }),
   cookie: {
     maxAge: 1000 * 60 * 60 * 24,
     httpOnly: true,
