@@ -1,0 +1,873 @@
+{
+  "info": {
+    "_postman_id": "a29bc9a6-06b3-4cd8-b7ce-45737107ebe6",
+    "name": "AutoVaul Api Tests",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59013779",
+    "_collection_link": "https://go.postman.co/collection/59013779-a29bc9a6-06b3-4cd8-b7ce-45737107ebe6?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01 - Authentication",
+      "item": [
+        {
+          "name": "TC01 - Unauthenticated inventory access",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 401 Unauthorized\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is in JSON format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Correct authentication error is returned\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.message).to.eql(\"User is not authenticated\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Setup",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Login page loads successfully\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const html = pm.response.text();",
+                  "",
+                  "const match = html.match(/name=\"_csrf\"\\s+value=\"([^\"]+)\"/);",
+                  "",
+                  "pm.test(\"CSRF token is present\", function () {",
+                  "    pm.expect(match).to.not.be.null;",
+                  "});",
+                  "",
+                  "if (match) {",
+                  "    pm.collectionVariables.set(\"csrfToken\", match[1]);",
+                  "}",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC02 - Login with invalid credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Invalid credentials return 401 Unauthorized\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test(\"Login page is returned\", function () {",
+                  "    pm.expect(pm.response.text()).to.include('action=\"/login\"');",
+                  "});",
+                  "",
+                  "pm.test(\"Login error is displayed\", function () {",
+                  "    pm.expect(pm.response.text()).to.include(\"alert-danger\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "invlaid@example.com"
+                },
+                {
+                  "key": "password",
+                  "value": "IncorrectPassword123"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC03 - Valid Login Credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Successful login returns 302 Found\", function () {",
+                  "    pm.response.to.have.status(302);",
+                  "});",
+                  "",
+                  "pm.test(\"User is redirected to inventory\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "        .to.eql(\"/inventory\");",
+                  "});",
+                  "",
+                  "pm.test(\"Session cookie is issued\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Set-Cookie\"))",
+                  "        .to.include(\"connect.sid=\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "email",
+                  "value": "{{adminEmail}}"
+                },
+                {
+                  "key": "password",
+                  "value": "{{adminPassword}}"
+                },
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC04 - Authenticated inventory access",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Authenticated request returns 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is in JSON format\", function () {",
+                  "    pm.response.to.be.json;",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains an array of vehicles\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response).to.be.an(\"array\");",
+                  "});",
+                  "",
+                  "pm.test(\"Vehicle inventory is not empty\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.length).to.be.above(0);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 - Organisation Isolation",
+      "item": [
+        {
+          "name": "TC05 - Dealerships inventory isolation",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Status code is 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const vehicles = pm.response.json();",
+                  "const organisationId = pm.environment.get(\"adminOrganisationId\");",
+                  "",
+                  "pm.test(\"Expected organisation ID is configured\", function () {",
+                  "    pm.expect(organisationId).to.be.a(\"string\");",
+                  "    pm.expect(organisationId).to.match(/^[a-fA-F0-9]{24}$/);",
+                  "});",
+                  "",
+                  "pm.test(\"Inventory contains vehicle records\", function () {",
+                  "    pm.expect(vehicles).to.be.an(\"array\");",
+                  "    pm.expect(vehicles.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"All vehicles belong to the authenticated organisation\", function () {",
+                  "    vehicles.forEach(function (vehicle) {",
+                  "        pm.expect(vehicle.organisationId).to.eql(organisationId);",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC09 - Create Vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Create vehicle returns 303 redirect\", function () {",
+                  "    pm.response.to.have.status(303);",
+                  "});",
+                  "",
+                  "pm.test(\"Redirects to inventory page\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "        .to.eql(\"/inventory\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                },
+                {
+                  "key": "make",
+                  "value": "Ford"
+                },
+                {
+                  "key": "model",
+                  "value": "Focus TC09"
+                },
+                {
+                  "key": "engine",
+                  "value": "1.5L"
+                },
+                {
+                  "key": "power",
+                  "value": "120"
+                },
+                {
+                  "key": "year",
+                  "value": "2022"
+                },
+                {
+                  "key": "price",
+                  "value": "22000"
+                },
+                {
+                  "key": "mileage",
+                  "value": "45000"
+                },
+                {
+                  "key": "fuel",
+                  "value": "Diesel"
+                },
+                {
+                  "key": "transmission",
+                  "value": "Manual"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/content",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC10 - Update Vehicle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Update vehicle returns 303 redirect\", function () {",
+                  "    pm.response.to.have.status(303);",
+                  "});",
+                  "",
+                  "pm.test(\"Redirects to inventory page\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "        .to.eql(\"/inventory\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                },
+                {
+                  "key": "make",
+                  "value": "Ford"
+                },
+                {
+                  "key": "model",
+                  "value": "Focus TC09"
+                },
+                {
+                  "key": "engine",
+                  "value": "1.5L"
+                },
+                {
+                  "key": "power",
+                  "value": "120"
+                },
+                {
+                  "key": "year",
+                  "value": "2022"
+                },
+                {
+                  "key": "price",
+                  "value": "19950"
+                },
+                {
+                  "key": "mileage",
+                  "value": "4600"
+                },
+                {
+                  "key": "fuel",
+                  "value": "Diesel"
+                },
+                {
+                  "key": "transmission",
+                  "value": "Manual"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/content/6b15b4819954c618bd7cf6a7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content",
+                "6b15b4819954c618bd7cf6a7"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC11 - Delete Vehicle",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC12 - Prevent cross-organisation vehicle access",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC13 - Prevent cross-organisation vehicle updates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Cross-organisation update returns redirect\", function () {",
+                  "    pm.response.to.have.status(303);",
+                  "});",
+                  "",
+                  "pm.test(\"User is redirected to inventory\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "        .to.eql(\"/inventory\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                },
+                {
+                  "key": "make",
+                  "value": "BMW"
+                },
+                {
+                  "key": "model",
+                  "value": "520d"
+                },
+                {
+                  "key": "engine",
+                  "value": "2.0L"
+                },
+                {
+                  "key": "power",
+                  "value": "190"
+                },
+                {
+                  "key": "year",
+                  "value": "2021"
+                },
+                {
+                  "key": "price",
+                  "value": "1"
+                },
+                {
+                  "key": "mileage",
+                  "value": "68000"
+                },
+                {
+                  "key": "fuel",
+                  "value": "Diesel"
+                },
+                {
+                  "key": "transmismsion",
+                  "value": "Automatic"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/content/{{otherVehicleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content",
+                "{{otherVehicleId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC14 - Prevent cross-organisation vehiicle deletion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Cross-organisation deletion returns redirect\", function () {",
+                  "    pm.response.to.have.status(303);",
+                  "});",
+                  "",
+                  "pm.test(\"User is redirected to inventory\", function () {",
+                  "    pm.expect(pm.response.headers.get(\"Location\"))",
+                  "        .to.eql(\"/inventory\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "followRedirects": false
+          },
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "_csrf",
+                  "value": "{{csrfToken}}"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/content/{{otherVehicleId}}/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content",
+                "{{otherVehicleId}}",
+                "delete"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 - Search",
+      "item": [
+        {
+          "name": "TC06 - Search by vehicle make",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Search returns 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const vehicles = pm.response.json();",
+                  "",
+                  "const searchTerm = pm.request.url.query.get(\"search\").toLowerCase();",
+                  "",
+                  "const organisationId = pm.environment.get(\"adminOrganisationId\");",
+                  "",
+                  "pm.test(\"Search returns matching vehicles\", function () {",
+                  "    pm.expect(vehicles).to.be.an(\"array\");",
+                  "    pm.expect(vehicles.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"All vehicles match the search term\", function () {",
+                  "    vehicles.forEach(function (vehicle) {",
+                  "        const fields = [",
+                  "            vehicle.make,",
+                  "            vehicle.model,",
+                  "            vehicle.engine,",
+                  "            vehicle.fuel,",
+                  "            vehicle.transmission",
+                  "        ];",
+                  "",
+                  "        const matches = fields.some(function (field) {",
+                  "            return String(field).toLowerCase().includes(searchTerm);",
+                  "        });",
+                  "",
+                  "        pm.expect(matches).to.be.true;",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Search maintains organisation isolation\", function () {",
+                  "    vehicles.forEach(function (vehicle) {",
+                  "        pm.expect(vehicle.organisationId).to.eql(organisationId);",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content?search=BMW",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "BMW"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC07 - Mult-word vehicle search",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Multi-word search returns 200 OK\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const vehicles = pm.response.json();",
+                  "",
+                  "const searchTerms = pm.request.url.query.get(\"search\")",
+                  "    .toLowerCase().trim().split(/\\s+/);",
+                  "",
+                  "const organisationId = pm.environment.get(\"adminOrganisationId\");",
+                  "",
+                  "pm.test(\"Search returns matching vehicles\", function () {",
+                  "    pm.expect(vehicles).to.be.an(\"array\");",
+                  "    pm.expect(vehicles.length).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Every vehicle matches all search terms\", function () {",
+                  "    vehicles.forEach(function (vehicle) {",
+                  "        const fields = [",
+                  "            vehicle.make,",
+                  "            vehicle.model,",
+                  "            vehicle.engine,",
+                  "            vehicle.fuel,",
+                  "            vehicle.transmission",
+                  "        ];",
+                  "",
+                  "        const matches = searchTerms.every(function (term) {",
+                  "            return fields.some(function (field) {",
+                  "                return String(field).toLowerCase().includes(term);",
+                  "            });",
+                  "        });",
+                  "",
+                  "        pm.expect(matches).to.be.true;",
+                  "    });",
+                  "});",
+                  "",
+                  "pm.test(\"Multi-word search maintains organisation isolation\", function () {",
+                  "    vehicles.forEach(function (vehicle) {",
+                  "        pm.expect(vehicle.organisationId).to.eql(organisationId);",
+                  "    });",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content?search=BMW Diesel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "BMW Diesel"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "TC08 - Invalid search input",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "",
+                  "pm.test(\"Search input exceeds 100 characters\", function () {",
+                  "    const search = pm.request.url.query.get(\"search\");",
+                  "    pm.expect(search.length).to.be.above(100);",
+                  "});",
+                  "",
+                  "pm.test(\"Invalid search returns 400 Bad Request\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Correct validation error is returned\", function () {",
+                  "    const response = pm.response.json();",
+                  "",
+                  "    pm.expect(response.message).to.eql(\"Invalid search input\");",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/content?search=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "content"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "csrfToken",
+      "value": ""
+    }
+  ]
+}
