@@ -1,35 +1,82 @@
 extends layout
 
 block content
-  include navbar.pug
-  .container
-    .row.justify-content-center.mt-5
-      .col-12.col-md-8.col-lg-6
-        .card.login-card.shadow-sm.rounded
-          .card-body.p-4.p-md-5
-            form
-              fieldset
-                h2.mb-4 Register
-                div
-                  label.form-label(for='FirstName') First Name
-                  input#FirstName.form-control(type='text' placeholder='First Name')
-                div
-                  label.form-label.mt-4(for='Surname') Surname
-                  input#Surname.form-control(type='text' placeholder='Surname')
-                div
-                  label.form-label.mt-4(for='exampleInputEmail1') Email address
-                  input#exampleInputEmail1.form-control(type='email' placeholder='Enter email')
-                div
-                  label.form-label.mt-4(for='Organization') Organization
-                  select#Organization.form-select(name='organization' required)
-                    option(value='' selected disabled) Select an organization
-                    option(value='org1') Organization 1
-                    option(value='org2') Organization 2
-                    option(value='org3') Organization 3
-                div
-                  label.form-label.mt-4(for='exampleInputPassword1') Password
-                  input#exampleInputPassword1.form-control(type='password' placeholder='Password' autocomplete='off')
-                div
-                  label.form-label.mt-4(for='exampleInputPassword2') Re-enter Password
-                  input#exampleInputPassword2.form-control(type='password' placeholder='Re-enter Password' autocomplete='off')
-                button.btn.btn-primary.mt-3(type='submit') Submit
+  .auth-page
+
+    // Authentication Navigation
+    nav.auth-nav
+      a(href='/')
+        img.auth-logo(src='/Images/Nav/NavLogo.svg' alt='AutoVault')
+
+      a.auth-back(href='/')
+        i.fa.fa-arrow-left.me-2
+        | Back to Home
+
+    // Registration Section
+    main.auth-main
+      .card.auth-card
+        .card-body.p-4.p-md-5
+
+          h2.auth-title Create an account.
+          p.auth-description Register for an AutoVault account.
+
+          form
+            fieldset
+
+              div
+                label.form-label(for='FirstName') First Name
+                input#FirstName.form-control(
+                  type='text'
+                  placeholder='First Name'
+                )
+
+              div
+                label.form-label.mt-4(for='Surname') Surname
+                input#Surname.form-control(
+                  type='text'
+                  placeholder='Surname'
+                )
+
+              div
+                label.form-label.mt-4(for='exampleInputEmail1') Email address
+                input#exampleInputEmail1.form-control(
+                  type='email'
+                  placeholder='Enter email'
+                )
+
+              div
+                label.form-label.mt-4(for='Organization') Organisation
+                select#Organization.form-select(name='organization' required)
+                  option(value='' selected disabled) Select an organisation
+                  option(value='org1') AutoVault Tralee
+                  option(value='org2') Killarney Auto Sales
+                  option(value='org3') AutoVault Cork
+
+              div
+                label.form-label.mt-4(for='exampleInputPassword1') Password
+                input#exampleInputPassword1.form-control(
+                  type='password'
+                  placeholder='Enter password'
+                  autocomplete='new-password'
+                )
+
+              div
+                label.form-label.mt-4(for='exampleInputPassword2') Confirm Password
+                input#exampleInputPassword2.form-control(
+                  type='password'
+                  placeholder='Confirm password'
+                  autocomplete='new-password'
+                )
+
+              button.btn.auth-btn.w-100.mt-4(type='button' disabled) Register
+
+              p.auth-description.mt-3.mb-0.text-center
+                | Registration is currently unavailable.
+
+              p.auth-switch.mt-4
+                | Already have an account?
+                a.ms-1(href='/login') Login
+
+    // Footer
+    footer.auth-footer
+      p © 2026 AutoVault. All rights reserved.

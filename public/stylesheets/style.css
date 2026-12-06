@@ -1,7 +1,7 @@
 body {
   
   font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
-  background-color: #CFCFCF;
+  background-color: #A6A6A6;
 
 }
 
@@ -27,7 +27,228 @@ h1{
   
 }
 
-/*-----------------------------*/
+/*----------Landing Page---------*/
+
+.landing-page {
+    background-color: #080808;
+    color: #ffffff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Landing Navigation */
+
+.landing-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background-color: #080808;
+}
+
+.landing-logo {
+    width: 180px;
+    max-width: 100%;
+    height: auto;
+}
+
+.landing-login {
+    color: #ffffff;
+    border: 1px solid #800020;
+    border-radius: 5px;
+    padding: 10px 30px;
+    transition: background-color 0.3s ease;
+}
+
+.landing-login:hover {
+    background-color: #800020;
+    color: #ffffff;
+}
+
+/* Landing Hero */
+
+.landing-hero {
+    min-height: 65vh;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 60px 6%;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0)
+        ),
+        url('/Images/Landing/hero.png');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.landing-content {
+    max-width: 600px;
+}
+
+.landing-subtitle {
+    color: #bdbdbd;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.landing-content h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(36px, 4.5vw, 72px);
+    font-weight: 700;
+    line-height: 1.15;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.landing-description {
+    font-size: 18px;
+    color: #bdbdbd;
+    line-height: 1.7;
+    max-width: 450px;
+    margin-bottom: 30px;
+}
+
+.landing-btn {
+    background-color: #800020;
+    color: #ffffff;
+    padding: 14px 28px;
+    border-radius: 5px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.landing-btn:hover {
+    background-color: #a00028;
+    color: #ffffff;
+}
+
+/* Landing Features */
+
+.landing-features {
+    background-color: #0c0c0c;
+    padding: 35px 0;
+    border-top: 1px solid #222222;
+}
+
+.landing-feature {
+    text-align: center;
+    padding: 10px 20px;
+}
+
+.landing-feature i {
+    font-size: 30px;
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.landing-feature h5 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.landing-feature p {
+    font-size: 14px;
+    color: #999999;
+    margin-bottom: 0;
+}
+
+/* Landing Footer */
+
+.landing-footer {
+    background-color: #080808;
+    border-top: 1px solid #222222;
+    text-align: center;
+    padding: 18px;
+}
+
+.landing-footer p {
+    color: #888888;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Landing Page Responsiveness */
+
+@media (max-width: 767.98px) {
+
+    .landing-nav {
+        padding: 15px 5%;
+    }
+
+    .landing-logo {
+        width: 130px;
+    }
+
+    .landing-login {
+        padding: 8px 20px;
+    }
+
+    .landing-hero {
+        min-height: 70vh;
+        padding: 50px 5%;
+        background-position: 70% center;
+
+        background-image:
+            linear-gradient(
+                rgba(0, 0, 0, 0.65),
+                rgba(0, 0, 0, 0.75)
+            ),
+            url('/Images/Landing/hero.png');
+    }
+
+    .landing-content {
+        text-align: center;
+        width: 100%;
+        max-width: none;
+    }
+
+    .landing-subtitle {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .landing-description {
+        font-size: 16px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .landing-features {
+        padding: 25px 0;
+    }
+}
+
+/*----------End Landing Page---------*/
+
+/* Authentication Page Navigation */
+
+.back-home {
+    display: inline-flex;
+    align-items: center;
+    color: #800020;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-home:hover {
+    color: #5D2432;
+    text-decoration: underline;
+}
+
+
+
 
 /*Admin dropdown*/
 .navbar .dropdown-menu{
@@ -46,6 +267,190 @@ h1{
   margin: 6px 4px;
 }
 
+/*----------Authentication Pages---------*/
+
+.auth-page {
+    min-height: 100vh;
+    background-color: #080808;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Authentication Navigation */
+
+.auth-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+}
+
+.auth-logo {
+    width: 180px;
+    height: auto;
+}
+
+.auth-back {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.auth-back:hover {
+    color: #cccccc;
+}
+
+/* Authentication Layout */
+
+.auth-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Authentication Card */
+
+.auth-card {
+    width: 100%;
+    max-width: 500px;
+    background-color: #191919;
+    color: #ffffff;
+    border: 1px solid #383838;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.auth-title {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.auth-description {
+    color: #bdbdbd;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+/* Form Inputs */
+
+.auth-card .form-label {
+    color: #ffffff;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.auth-card .form-control,
+.auth-card .form-select {
+    background-color: #242424;
+    color: #ffffff;
+    border: 1px solid #444444;
+    border-radius: 8px;
+    padding: 12px 15px;
+    font-size: 16px;
+    color-scheme: dark;
+}
+
+.auth-card .form-control::placeholder {
+    color: #aaaaaa;
+}
+
+.auth-card .form-control:focus,
+.auth-card .form-select:focus {
+    background-color: #242424;
+    color: #ffffff;
+    border-color: #a00028;
+    box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.25);
+}
+
+/* Authentication Button */
+
+.auth-btn {
+    background-color: #800020;
+    border: 1px solid #800020;
+    color: #ffffff;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+
+.auth-btn:hover {
+    background-color: #a00028;
+    border-color: #a00028;
+    color: #ffffff;
+}
+
+/* Login and Registration Links */
+
+.auth-switch {
+    text-align: center;
+    color: #bdbdbd;
+    margin-bottom: 0;
+}
+
+.auth-switch a {
+    color: #ed6688;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.auth-switch a:hover {
+    color: #ff91ac;
+    text-decoration: underline;
+}
+
+/* Authentication Footer */
+
+.auth-footer {
+    text-align: center;
+    padding: 20px;
+}
+
+.auth-footer p {
+    color: #888888;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* Authentication Responsiveness */
+
+@media (max-width: 767.98px) {
+
+    .auth-nav {
+        padding: 15px 5%;
+    }
+
+    .auth-logo {
+        width: 130px;
+    }
+
+    .auth-back {
+        font-size: 13px;
+    }
+
+    .auth-main {
+        padding: 30px 15px;
+    }
+
+    .auth-title {
+        font-size: 26px;
+    }
+
+    .auth-description {
+        font-size: 14px;
+    }
+}
+
+/*----------End Authentication Pages---------*/
+
 
 /*---------------------------------*/
 
@@ -62,7 +467,7 @@ h1{
 
 .car-card:hover{
   transform: translateY(-5px) scale(1.01);
-  box-shadow: 0 15px 30px rgba(0,0,0,.0.15);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
   position: relative;
   z-index:2;
 }

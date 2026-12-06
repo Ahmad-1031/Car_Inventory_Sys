@@ -1,0 +1,58 @@
+extends layout
+
+block content
+    .landing-page
+
+        // Landing Navigation
+        nav.landing-nav
+            a(href='/')
+                img.landing-logo(src='/Images/Nav/NavLogo.svg' alt='AutoVault')
+
+            a.btn.landing-login(href='/login') Login
+
+        // Hero Section
+        main.landing-hero
+            .landing-content
+                p.landing-subtitle DEALERSHIP INVENTORY MANAGEMENT
+
+                h1
+                    | Your Inventory.
+                    br
+                    | Your Dealership.
+                    br
+                    | One Platform.
+
+                p.landing-description
+                    | Manage your vehicles, streamline your operations
+                    | and take control of your dealership.
+
+                a.btn.landing-btn(href='/login')
+                    | Access AutoVault
+                    i.fa.fa-arrow-right.ms-3
+
+        // Features Section
+        section.landing-features
+            .container
+                .row.g-4
+
+                    .col-md-4
+                        .landing-feature
+                            i.fa.fa-car
+                            h5 Inventory Management
+                            p Manage your vehicle stock with ease.
+
+                    .col-md-4
+                        .landing-feature
+                            i.fa.fa-building
+                            h5 Multi-Dealership
+                            p Independent inventories for each dealership.
+
+                    .col-md-4
+                        .landing-feature
+                            i.fa.fa-shield
+                            h5 Secure Access
+                            p Role-based access and secure authentication.
+
+        // Footer
+        footer.landing-footer
+            p © 2026 AutoVault. All rights reserved.

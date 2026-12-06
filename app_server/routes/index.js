@@ -15,7 +15,7 @@ const roleMiddleware = require('../../middleware/roles');
 router.use(roleMiddleware.loadUserRoles);
 
 //Page Routes Guests
-router.get('/',ctrlPages.login)
+router.get('/',ctrlPages.index)
 router.get('/login',ctrlPages.login)
 router.get('/register',ctrlPages.register)
 

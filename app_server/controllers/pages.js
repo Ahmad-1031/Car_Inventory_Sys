@@ -1,6 +1,9 @@
-/* GET home page */
-const home = function(req, res){
-  res.render('home',{title: 'Home'});
+/* GET index page */
+const index = function(req, res){
+  res.render('index',{
+    title: 'AutoVault'
+  
+  });
 };
 
 
@@ -16,7 +19,7 @@ const register = function(req,res){
 
 
 module.exports = {
-  home,
   login,
-  register
+  register,
+  index
 };

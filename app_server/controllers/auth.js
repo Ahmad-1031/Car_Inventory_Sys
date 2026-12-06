@@ -51,7 +51,7 @@ const logout = function(req,res,next){
 
             res.clearCookie('connect.sid');
 
-            return res.redirect('/login');
+            return res.redirect('/');
         });
     });
 };

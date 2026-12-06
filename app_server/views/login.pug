@@ -1,44 +1,62 @@
 extends layout
 
 block content
-  .container
-    .row.justify-content-center.mt-5
-      .col-12.col-md-8.col-lg-6
-        .card.login-card.shadow-sm.rounded
-          .card-body.p-4.p-md-5
-            form(action='/login', method='POST')
-              input(type='hidden' name='_csrf' value=csrfToken)
-              fieldset
-                h2.mb-4 Login
+  .auth-page
 
-                if error 
-                  .alert.alert-danger(role='alert')= error
+    // Authentication Navigation
+    nav.auth-nav
+      a(href='/')
+        img.auth-logo(src='/Images/Nav/NavLogo.svg' alt='AutoVault')
 
-                if success 
-                  .alert.alert-success(role='alert')= success
-                div
-                  label.form-label(for='exampleInputEmail1') Email address
-                  input#exampleInputEmail1.form-control(
-                    type='email'
-                    name='email'
-                    aria-describedby='emailHelp'
-                    placeholder='Enter email'
-                    required
-                  )
-                  
+      a.auth-back(href='/')
+        i.fa.fa-arrow-left.me-2
+        | Back to Home
 
-                div
-                  label.form-label.mt-4(for='exampleInputPassword1') Password
-                  input#exampleInputPassword1.form-control(
-                    type='password'
-                    name='password'
-                    placeholder='Password'
-                    autocomplete='off'
-                    required
-                  )
+    // Login Section
+    main.auth-main
+      .card.auth-card
+        .card-body.p-4.p-md-5
 
-                p.mt-3
-                  | Not registered?
-                  a.ms-1(href='/register') Create an account
+          h2.auth-title Welcome back.
+          p.auth-description Sign in to your AutoVault account.
 
-                button.btn.btn-primary.mt-3(type='submit') Login
+          form(action='/login' method='POST')
+            input(type='hidden' name='_csrf' value=csrfToken)
+
+            fieldset
+
+              if error
+                .alert.alert-danger(role='alert')= error
+
+              if success
+                .alert.alert-success(role='alert')= success
+
+              div
+                label.form-label(for='exampleInputEmail1') Email address
+                input#exampleInputEmail1.form-control(
+                  type='email'
+                  name='email'
+                  placeholder='Enter email'
+                  autocomplete='username'
+                  required
+                )
+
+              div
+                label.form-label.mt-4(for='exampleInputPassword1') Password
+                input#exampleInputPassword1.form-control(
+                  type='password'
+                  name='password'
+                  placeholder='Enter password'
+                  autocomplete='current-password'
+                  required
+                )
+
+              button.btn.auth-btn.w-100.mt-4(type='submit') Login
+
+              p.auth-switch.mt-4
+                | Not registered?
+                a.ms-1(href='/register') Create an account
+
+    // Footer
+    footer.auth-footer
+      p © 2026 AutoVault. All rights reserved.
