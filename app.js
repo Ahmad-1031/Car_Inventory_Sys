@@ -24,19 +24,36 @@ const csrfMiddleware = require('./middleware/csrf');
 
 var app = express();
 
+
 var credentials;
 
-if(process.env.NODE_ENV !== 'production'){
-  
-  var privateKey = fs.readFileSync('./sslcert/key.pem','utf8');
-  var certificate = fs.readFileSync('./sslcert/cert.pem', 'utf8');
+const isProduction = process.env.NODE_ENV === 'production';
 
-  var credentials = {
+const keyPath = path.join(__dirname, 'sslcert', 'key.pem');
+const certPath = path.join(__dirname, 'sslcert', 'cert.pem');
+
+const useHttps = !isProduction &&
+  fs.existsSync(keyPath) &&
+  fs.existsSync(certPath);
+
+if (useHttps) {
+
+  var privateKey = fs.readFileSync(keyPath, 'utf8');
+  var certificate = fs.readFileSync(certPath, 'utf8');
+
+  credentials = {
     key: privateKey,
     cert: certificate
   };
 
+} else if (!isProduction) {
+
+  console.warn('WARNING: SSL certificates not found.');
+  console.warn('Running in HTTP development mode.');
+  console.warn('Generate SSL certificates to enable local HTTPS.');
+
 }
+
 
 // view engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
@@ -58,7 +75,7 @@ app.use(session({
   cookie: {
     maxAge: 1000 * 60 * 60 * 24,
     httpOnly: true,
-    secure: true,
+    secure: isProduction || useHttps,
     sameSite: 'lax'
   }
 }));
@@ -97,23 +114,31 @@ app.use(function(err, req, res, next) {
   res.render('error');
 });
 
+
 module.exports = app;
 
-if(process.env.NODE_ENV === 'production'){
-  app.set('trust proxy',1);
-}
+if (isProduction) {
 
-
-if (process.env.NODE_ENV !== 'production'){
-
-  var httpsServer = https.createServer(credentials,app);
-  httpsServer.listen(443);
-
-  console.log('HTTPS server running on https://localhost');
-}else{
+  app.set('trust proxy', 1);
 
   var httpServer = http.createServer(app);
   httpServer.listen(process.env.PORT || 3000, '0.0.0.0');
 
-  console.log('Http server running behind Render proxy');
+  console.log('HTTP server running behind Render proxy');
+
+} else if (useHttps) {
+
+  var httpsServer = https.createServer(credentials, app);
+  httpsServer.listen(443);
+
+  console.log('HTTPS server running on https://localhost');
+
+} else {
+
+  var httpServer = http.createServer(app);
+  httpServer.listen(3000, 'localhost');
+
+  console.log('HTTP server running on http://localhost:3000');
+
 }
+
